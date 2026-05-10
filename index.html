@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>The Personality Color</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      transition: background 1s ease;
+    }
+    h1 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border: 2px solid #333;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    #wave {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 200px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 100%;
+      animation: waveAnimation 5s infinite linear;
+      display: none;
+    }
+    @keyframes waveAnimation {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌈 The Personality Color</h1>
+  <p>Ketikkan satu kata tentang perasaanmu hari ini:</p>
+  <input type="text" id="feeling" placeholder="contoh: marah / tenang">
+  <div id="wave"></div>
+
+  <script>
+    const input = document.getElementById("feeling");
+    const wave = document.getElementById("wave");
+
+    input.addEventListener("keyup", function(event) {
+      const value = input.value.toLowerCase().trim();
+
+      if (value === "marah") {
+        document.body.style.background = "radial-gradient(circle, #ff0000, #8b0000)";
+        wave.style.display = "none";
+      } else if (value === "tenang") {
+        document.body.style.background = "linear-gradient(to bottom, #00bfff, #1e90ff)";
+        wave.style.display = "block";
+      } else {
+        document.body.style.background = "#f0f0f0";
+        wave.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
